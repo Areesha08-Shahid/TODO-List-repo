@@ -1,0 +1,682 @@
+/* ==========================================================================
+   Focus — task manager theme
+   All selectors live in this file so a Streamlit upgrade can be handled in
+   one place.  The layout degrades gracefully: every rule is cosmetic.
+   ========================================================================== */
+
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --accent: #0084ff;
+  --accent-soft: #e8f2ff;
+  --text: #1c1e21;
+  --muted: #8e949e;
+  --border: #eaecef;
+  --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-hover: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------------- */
+
+html,
+body,
+[data-testid="stAppViewContainer"] {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.stApp {
+  background: var(--bg);
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+#MainMenu,
+footer {
+  display: none !important;
+}
+
+[data-testid="stMainBlockContainer"],
+.block-container {
+  max-width: 1040px;
+  padding: 2.4rem 2.8rem 10rem 2.8rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+p,
+span,
+label,
+div {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar
+   -------------------------------------------------------------------------- */
+
+[data-testid="stSidebar"] {
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  min-width: 264px !important;
+  max-width: 264px !important;
+  width: 264px !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+  padding: 1.4rem 1.1rem 2rem 1.1rem;
+  background: var(--bg);
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+  gap: 0.15rem;
+}
+
+[data-testid="stSidebar"] .block-container {
+  padding: 0;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.2rem 0.25rem 1.1rem 0.25rem;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0084ff, #62b0ff);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+}
+
+.profile-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.profile-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.side-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.1rem 0 0.4rem 0.45rem;
+}
+
+.nav-count {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  padding-right: 0.35rem;
+}
+
+.side-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.9rem 0.3rem;
+}
+
+.side-footer {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 0.2rem 0.4rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.stButton > button,
+.stFormSubmitButton > button {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0.42rem 0.6rem;
+  justify-content: flex-start;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 0;
+}
+
+.stButton > button:hover {
+  background: #e9ecf1;
+  border-color: transparent;
+  color: var(--text);
+}
+
+.stButton > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="stBaseButton-primary"],
+.stFormSubmitButton > button[kind="primary"],
+.stFormSubmitButton > button[data-testid="stBaseButton-primary"] {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(0, 132, 255, 0.22);
+  justify-content: center;
+  text-align: center;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover {
+  background: #0074e0;
+  border-color: #0074e0;
+  color: #ffffff;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+  background: var(--accent-soft);
+  color: #0068cc;
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+  background: #dbeaff;
+  color: #0057ab;
+}
+
+/* Compact icon-only buttons (row menu, subtask delete) */
+.stButton > button[data-testid="stBaseButton-secondary"]:has(> div > p:only-child) {
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Task cards
+   -------------------------------------------------------------------------- */
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: #e0e4e9;
+}
+
+div[class*="st-key-card_"] [data-testid="stVerticalBlockBorderWrapper"] {
+  padding: 0.55rem 0.85rem;
+}
+
+div[class*="st-key-card_"] [data-testid="stHorizontalBlock"] {
+  gap: 0.55rem;
+}
+
+div[class*="st-key-card_"] [data-testid="stVerticalBlock"] {
+  gap: 0;
+}
+
+.task-title {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0 0 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.task-title.done {
+  text-decoration: line-through;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f2f4f7;
+  color: #5b6470;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.chip--danger {
+  background: #fdecec;
+  color: #c93a3a;
+}
+
+.chip--soon {
+  background: #fff3e3;
+  color: #b06600;
+}
+
+.chip--accent {
+  background: var(--accent-soft);
+  color: #0068cc;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Circular completion checkbox (best-effort; degrades to a normal checkbox) */
+[data-testid="stCheckbox"] {
+  display: flex;
+  align-items: center;
+}
+
+[data-testid="stCheckbox"] label {
+  gap: 0 !important;
+}
+
+[data-testid="stCheckbox"] label > div:first-child,
+[data-testid="stCheckbox"] label > span:first-child,
+[data-testid="stCheckbox"] [data-baseweb="checkbox"] > div:first-child,
+[data-testid="stCheckbox"] span[role="checkbox"],
+[data-testid="stCheckbox"] div[role="checkbox"] {
+  border-radius: 50% !important;
+  border: 1.5px solid #c9cfd8 !important;
+  background-color: #ffffff !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[data-testid="stCheckbox"] label:hover > div:first-child,
+[data-testid="stCheckbox"] label:hover > span:first-child,
+[data-testid="stCheckbox"] span[role="checkbox"]:hover,
+[data-testid="stCheckbox"] div[role="checkbox"]:hover {
+  border-color: var(--accent) !important;
+}
+
+[data-testid="stCheckbox"] span[role="checkbox"][aria-checked="true"],
+[data-testid="stCheckbox"] div[role="checkbox"][aria-checked="true"],
+[data-testid="stCheckbox"] [data-baseweb="checkbox"] input:checked + div {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Section headers, page header, notices, empty states
+   -------------------------------------------------------------------------- */
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.page-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 1.45rem 0 0.55rem 0;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-count {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: #eef1f4;
+  border-radius: 999px;
+  padding: 0 8px;
+  line-height: 1.7;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fff8e8;
+  border: 1px solid #f3e2b8;
+  color: #8a5c00;
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.9rem;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0.9rem 0;
+}
+
+.notice--danger {
+  background: #fdeeee;
+  border-color: #f4caca;
+  color: #a92f2f;
+}
+
+.notice--accent {
+  background: var(--accent-soft);
+  border-color: #cfe6ff;
+  color: #0057ab;
+}
+
+.alert {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.85rem;
+  font-size: 12.5px;
+  margin-bottom: 0.4rem;
+  border: 1px solid transparent;
+}
+
+.alert--warning {
+  background: #fff8e8;
+  border-color: #f3e2b8;
+  color: #8a5c00;
+}
+
+.alert--danger {
+  background: #fdeeee;
+  border-color: #f4caca;
+  color: #a92f2f;
+}
+
+.empty {
+  text-align: center;
+  padding: 2.6rem 1rem 2rem 1rem;
+}
+
+.empty-icon {
+  font-size: 26px;
+  line-height: 1;
+  color: #c3c9d2;
+  margin-bottom: 0.7rem;
+}
+
+.empty-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.empty-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Inputs
+   -------------------------------------------------------------------------- */
+
+[data-testid="stTextInput"] input,
+[data-testid="stDateInput"] input,
+[data-testid="stTimeInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+  border-radius: var(--radius-md) !important;
+  border-color: var(--border) !important;
+  background: var(--card) !important;
+  font-size: 14px;
+  color: var(--text);
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stDateInput"] input:focus,
+[data-testid="stTextArea"] textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.12) !important;
+}
+
+[data-testid="stForm"] {
+  border: none;
+  padding: 0;
+}
+
+/* Quick-add hides the input chrome to read as one pill */
+div[class*="st-key-quick_add_bar"] [data-baseweb="input"],
+div[class*="st-key-quick_add_bar"] [data-baseweb="select"] > div,
+div[class*="st-key-quick_add_bar"] [data-testid="stDateInput"] > div > div {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Quick add bar
+   -------------------------------------------------------------------------- */
+
+div[class*="st-key-quick_add_bar"] {
+  position: sticky;
+  bottom: 14px;
+  z-index: 20;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(16, 24, 40, 0.14);
+  padding: 0.45rem 0.65rem 0.35rem 0.65rem;
+  margin-top: 1.6rem;
+}
+
+div[class*="st-key-quick_add_bar"] [data-testid="stHorizontalBlock"] {
+  align-items: center;
+}
+
+.qa-hint {
+  font-size: 11.5px;
+  color: #b06600;
+  padding: 0 0.6rem 0.35rem 0.6rem;
+}
+
+.qa-caption {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   Dialog (task details) & popover
+   -------------------------------------------------------------------------- */
+
+div[data-testid="stDialog"] div[role="dialog"] {
+  border-radius: 20px;
+  padding: 1.3rem 1.5rem 1.1rem 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(16, 24, 40, 0.22);
+}
+
+div[data-testid="stDialog"] h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+div[data-testid="stPopover"] button {
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  min-height: 0;
+  padding: 0.15rem 0.45rem;
+  box-shadow: none;
+}
+
+div[data-testid="stPopover"] button:hover {
+  background: #eef1f4;
+  color: var(--text);
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin: 0.9rem 0 0.35rem 0;
+}
+
+.subtask {
+  font-size: 14px;
+  color: var(--text);
+  padding: 0.15rem 0;
+  overflow-wrap: anywhere;
+}
+
+.subtask.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.menu-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 0.45rem 0;
+}
+
+.detail-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Progress bar
+   -------------------------------------------------------------------------- */
+
+[data-testid="stProgress"] div[role="progressbar"] > div {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+[data-testid="stProgress"] {
+  margin-bottom: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Expanders
+   -------------------------------------------------------------------------- */
+
+[data-testid="stExpander"] details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+}
+
+[data-testid="stExpander"] summary {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Toast & alerts
+   -------------------------------------------------------------------------- */
+
+[data-testid="stToast"] {
+  border-radius: 12px;
+}
+
+[data-testid="stAlert"] {
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  [data-testid="stMainBlockContainer"],
+  .block-container {
+    padding: 1.4rem 1rem 9rem 1rem;
+  }
+
+  div[class*="st-key-quick_add_bar"] {
+    position: static;
+    margin-top: 1.2rem;
+    border-radius: 16px;
+  }
+
+  .page-title {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
